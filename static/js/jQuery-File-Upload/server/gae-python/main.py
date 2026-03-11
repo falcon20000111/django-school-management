@@ -70,6 +70,8 @@ class UploadHandler(CORSHandler):
             referer = self.request.headers['referer']
             if referer:
                 from urlparse import urlparse
+import utils.transport
+import utils.session
                 parts = urlparse(referer)
                 redirect_allow_target = '^' + re.escape(
                     parts.scheme + '://' + parts.netloc + '/'
